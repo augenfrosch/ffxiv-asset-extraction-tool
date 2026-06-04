@@ -86,11 +86,19 @@ impl From<ImageFormat> for Format {
 // }
 
 fn init_logging() -> Result<()> {
-	use tracing_subscriber::{EnvFilter, fmt, prelude::*};
+	use tracing_subscriber::{
+		filter::{EnvFilter, LevelFilter},
+		fmt,
+		prelude::*,
+	};
 
 	Ok(tracing_subscriber::registry()
 		.with(fmt::layer().with_target(false).without_time())
-		.with(EnvFilter::from_default_env())
+		.with(
+			EnvFilter::builder()
+				.with_default_directive(LevelFilter::WARN.into())
+				.from_env_lossy(),
+		)
 		.try_init()?)
 }
 

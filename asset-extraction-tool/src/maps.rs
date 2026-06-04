@@ -42,6 +42,8 @@ pub fn extract_maps(
 	args: &MapsArgs,
 	output_dir: &Path,
 ) -> Result<()> {
+	let _span = tracing::warn_span!("Extract maps").entered();
+
 	let format = Format::from(args.format);
 	let excel = Excel::new(ironworks);
 	let map_sheet = excel.sheet("Map")?;
@@ -70,7 +72,14 @@ pub fn extract_maps(
 			continue;
 		};
 
-		let bytes = asset_service.map(VERSION, territory, index)?;
+		let bytes = match asset_service.map(VERSION, territory, index) {
+			Ok(bytes) => bytes,
+			Err(boilmaster_re_exports::asset::error::Error::NotFound(path)) => {
+				tracing::warn!(territory, index, r#"Source file does not exist: "{path}""#,);
+				continue;
+			},
+			Err(err) => Err(err)?,
+		};
 
 		let output_path = output_dir.join(format!("{territory}-{index}"));
 		if let Some(parent) = output_path.parent() {
