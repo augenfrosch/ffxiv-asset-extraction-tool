@@ -81,7 +81,8 @@ pub fn extract_maps(
 			Err(err) => Err(err)?,
 		};
 
-		let output_path = output_dir.join(format!("{territory}-{index}"));
+		// boilmaster uses `{territory}_{index}` for the filename in the `content-disposition` header
+		let output_path = output_dir.join(format!("{territory}_{index}"));
 		if let Some(parent) = output_path.parent() {
 			fs::create_dir_all(parent)?;
 		}
