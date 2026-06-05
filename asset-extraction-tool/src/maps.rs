@@ -72,7 +72,7 @@ pub fn extract_maps(
 			continue;
 		};
 
-		let bytes = match asset_service.map(VERSION, territory, index) {
+		let bytes = match asset_service.map(VERSION, territory, index, format) {
 			Ok(bytes) => bytes,
 			Err(boilmaster_re_exports::asset::error::Error::NotFound(path)) => {
 				tracing::warn!(territory, index, r#"Source file does not exist: "{path}""#,);

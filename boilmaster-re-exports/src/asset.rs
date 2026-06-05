@@ -10,6 +10,7 @@ pub mod error;
 #[path = "../boilmaster/crates/bm_asset/src/format.rs"]
 pub mod format;
 
+#[allow(dead_code)] // For some reason `expect(dead_code)` doesn't work
 #[expect(clippy::needless_borrow)]
 #[rustfmt::skip]
 #[path = "../boilmaster/crates/bm_asset/src/service.rs"]
